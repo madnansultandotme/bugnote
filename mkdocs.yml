@@ -1,0 +1,13 @@
+site_name: BugNote
+site_description: "Enhance Python tracebacks with actionable insights"
+repo_url: https://github.com/madnansultandotme/bugnote
+nav:
+  - Home: index.md
+docs_dir: docs
+plugins:
+  - search
+markdown_extensions:
+  - toc:
+      permalink: true
+  - admonition
+  - codehilite

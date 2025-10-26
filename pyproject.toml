@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bugnote"
+version = "1.2.0"
+description = "Enhance Python tracebacks with actionable suggestions and syntax-highlighted context."
+authors = [
+  { name = "Manus", email = "manus@example.com" },
+]
+maintainers = [
+  { name = "BugNote Community", email = "maintainers@bugnote.dev" },
+]
+readme = "README.md"
+license = { text = "MIT License" }
+requires-python = ">=3.8"
+keywords = ["traceback", "debugging", "cli", "developer-tools"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "click>=8.1",
+    "rich>=13.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+docs = [
+    "mkdocs>=1.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/manus/bugnote"
+Documentation = "https://github.com/manus/bugnote#readme"
+"Bug Tracker" = "https://github.com/manus/bugnote/issues"
+Changelog = "https://github.com/manus/bugnote/blob/main/CHANGELOG.md"
+
+[project.entry-points."console_scripts"]
+bugnote = "bugnote.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["bugnote", "bugnote.*"]
+
+[tool.setuptools.package-data]
+"bugnote" = ["py.typed"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E203", "E501"]
+
+[tool.coverage.run]
+branch = true
+source = ["bugnote"]
+
+
